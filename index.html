@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- PREVIEW: quitar esta línea solo al subir a producción -->
+<meta name="robots" content="noindex">
+<title>Keyla tiene algo para vos</title>
+<meta name="description" content="Keyla tiene algo para vos: entretenimiento en un solo lugar y una sorpresa de bienvenida. Aplican términos y condiciones.">
+<meta name="theme-color" content="#0B0B0B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="¡Tengo algo para vos! · Keyla te invita">
+<meta property="og:description" content="Una sorpresa de bienvenida te espera. Aplican términos y condiciones.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:locale" content="es_CR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%23FF5A1F%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bg:#0B0B0B;--orange:#FF5A1F;--orange-d:#E0440C;--gold:#F5C542;
+  --fg:#fff;--muted:#BDBDBD;--line:rgba(255,255,255,.12);
+  --display:"Anton","Bebas Neue",Impact,"Arial Narrow",sans-serif;
+  --text:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{
+  min-height:100vh;color:var(--fg);font:400 15px/1.5 var(--text);
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(60% 45% at 50% 38%,rgba(255,90,31,.28),transparent 70%),
+    radial-gradient(120% 60% at 50% 110%,rgba(255,90,31,.10),transparent 60%),
+    linear-gradient(180deg,#0B0B0B 0%,#120A06 50%,#0B0B0B 100%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+.has-bg body{background-image:linear-gradient(rgba(11,11,11,.55),rgba(11,11,11,.85)),url(assets/bg.webp);background-size:cover;background-position:center}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.page{position:relative;z-index:1;overflow-x:clip;max-width:480px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* Header */
+.top{padding:12px 0 4px}
+.bars{display:flex;gap:4px}
+.bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}
+.bars i::after{content:"";display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--orange),var(--gold));transform-origin:left;transform:scaleX(1)}
+.bars i:nth-child(2)::after{animation:fill 6s linear infinite}
+.bars i:nth-child(3)::after{transform:scaleX(0)}
+.who{display:flex;align-items:center;gap:10px;margin-top:12px}
+.ring{flex:none;position:relative;width:46px;height:46px;border-radius:50%;padding:2.5px;overflow:hidden;isolation:isolate}
+.ring::before{content:"";position:absolute;inset:0;z-index:-1;background:conic-gradient(var(--orange),var(--gold),var(--orange),#FF8A4C,var(--orange));animation:spin 4s linear infinite}
+.ring span{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;border:2px solid var(--bg);background:#2a1208}
+.ring img{display:block;width:100%;height:100%;object-fit:cover;object-position:57% 40%;transform:scale(1.9)}
+.who b{display:block;font:700 16px/1.15 var(--text)}
+.who small{display:block;font-size:12.5px;color:var(--muted)}
+.dot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);animation:blink 1.6s ease-in-out infinite;vertical-align:1px}
+.who .spark{margin-left:auto;font:700 11px/1 var(--text);letter-spacing:.18em;color:var(--gold);padding:7px 10px;border:1px solid rgba(245,197,66,.5);border-radius:999px;background:rgba(245,197,66,.07)}
+
+/* Hero */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;min-height:calc(100svh - 56px);padding-bottom:18px}
+h1{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:400}
+.blk{position:relative;display:inline-block;font:400 clamp(40px,12.5vw,56px)/1 var(--display);text-transform:uppercase;letter-spacing:.01em;padding:6px 16px 7px;isolation:isolate}
+.blk::before{content:"";position:absolute;inset:0;background:var(--orange);transform:skewX(-8deg) rotate(-2deg);z-index:-1;box-shadow:0 10px 30px rgba(255,90,31,.35)}
+.blk.w::before{background:transparent;box-shadow:none}
+.sub{margin-top:12px;font:600 16px/1.35 var(--text)}
+.sub small{display:block;font:400 12px/1.4 var(--text);color:var(--muted);margin-top:2px}
+
+.stage{position:relative;width:100%;flex:1 1 auto;display:flex;justify-content:center;align-items:flex-end;margin-top:6px;min-height:250px}
+.halo{position:absolute;left:50%;top:52%;width:118%;aspect-ratio:1;transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,rgba(255,90,31,.75),rgba(255,90,31,.25) 55%,transparent 75%);
+  filter:blur(6px);animation:halo 3.2s ease-in-out infinite}
+.px{position:relative;will-change:transform;transition:transform .25s ease-out}
+.enter{animation:enter .6s var(--ease) both}
+.float{animation:float 4s ease-in-out infinite}
+.keyla{display:block;width:min(108vw,500px);max-width:none;height:auto;aspect-ratio:810/600;
+  animation:breathe 4s ease-in-out infinite;transform-origin:50% 100%;
+  -webkit-mask-image:linear-gradient(#000 78%,transparent),linear-gradient(90deg,transparent,#000 9%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(#000 78%,transparent),linear-gradient(90deg,transparent,#000 9%);mask-composite:intersect}
+
+.cta{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;padding:12px 20px;border-radius:999px;
+  background:linear-gradient(180deg,#FF6A33,var(--orange) 55%,var(--orange-d));color:#fff;text-decoration:none;
+  font:400 26px/1 var(--display);letter-spacing:.02em;text-transform:uppercase;overflow:hidden;
+  box-shadow:0 8px 28px rgba(255,90,31,.45),inset 0 1px 0 rgba(255,255,255,.35);
+  animation:pulse 3s ease-in-out infinite;transition:transform .15s}
+.cta::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
+  transform:skewX(-20deg);animation:shine 3s ease-in-out infinite}
+.cta:active{transform:scale(.98)}
+.cta:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:999px}
+.hero .cta{margin-top:-6px;z-index:2}
+.micro{margin-top:10px;font-size:12.5px;color:var(--muted)}
+
+/* Cascada de textos (después de la foto) */
+.st{animation:rise .5s var(--ease) both;animation-delay:calc(450ms + var(--i)*120ms)}
+
+/* Beneficios */
+.benefits{display:grid;gap:10px;padding:28px 0 6px}
+.benefits h2,.again h2{font:400 28px/1.05 var(--display);text-transform:uppercase;text-align:center;margin-bottom:6px}
+.benefits h2 span{color:var(--orange)}
+.b{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.04)}
+.b svg{flex:none;width:44px;height:44px;padding:10px;border-radius:12px;background:rgba(255,90,31,.14);color:var(--orange)}
+.b p{font:600 15px/1.35 var(--text)}
+.b p small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+
+.again{padding:26px 0 8px;text-align:center}
+.again .stage2{position:relative;display:flex;justify-content:center;margin-bottom:8px}
+.again .stage2 .halo{top:50%;width:90%}
+.keyla2{position:relative;display:block;width:auto;height:340px;aspect-ratio:340/959;
+  -webkit-mask-image:linear-gradient(#000 85%,transparent);mask-image:linear-gradient(#000 85%,transparent)}
+.again p{color:var(--muted);font-size:14px;margin-bottom:14px;text-wrap:balance}
+
+/* Footer de cumplimiento */
+footer{margin-top:32px;padding:24px 0 28px;border-top:1px solid var(--line);text-align:center}
+.age{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04)}
+.age .r18{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid #fff;font:400 13px/1 var(--display)}
+.age p{font:600 13px/1.3 var(--text);color:#fff;text-align:left}
+.age p span{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.legal{margin-top:16px;display:flex;justify-content:center;align-items:center;font-size:12.5px}
+.legal a{color:#D6D6D6;text-decoration:none;padding:6px 0}
+.legal a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.legal a+a::before{content:"·";display:inline-block;margin:0 10px;color:var(--muted)}
+
+/* Sticky (solo móvil) */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,transparent,rgba(11,11,11,.92) 35%);transform:translateY(110%);transition:transform .3s var(--ease);pointer-events:none}
+.sticky.on{transform:none;pointer-events:auto}
+.sticky .cta{max-width:448px;margin:0 auto;min-height:56px;font-size:24px}
+@media (min-width:769px){.sticky{display:none}}
+@media (max-width:768px){footer{padding-bottom:96px}}
+
+/* Desktop: contenedor centrado */
+@media (min-width:600px){
+  .page{border-left:1px solid rgba(255,255,255,.05);border-right:1px solid rgba(255,255,255,.05);background:rgba(11,11,11,.35)}
+  .hero{min-height:calc(100vh - 56px)}
+}
+
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes enter{from{opacity:0;transform:translateY(28px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(-6px)}50%{transform:translateY(6px)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+@keyframes halo{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes pulse{0%,78%,100%{box-shadow:0 8px 28px rgba(255,90,31,.45),inset 0 1px 0 rgba(255,255,255,.35)}88%{box-shadow:0 8px 40px rgba(255,90,31,.8),0 0 0 6px rgba(255,90,31,.18),inset 0 1px 0 rgba(255,255,255,.35)}}
+@keyframes shine{0%,70%{left:-40%}100%{left:130%}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .px{transform:none!important}
+}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="page">
+  <header class="top">
+    <div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="who">
+      <div class="ring"><span><img src="assets/keyla.webp" width="810" height="600" alt=""></span></div>
+      <div><b>Keyla</b><small><span class="dot" aria-hidden="true"></span>te invita</small></div>
+      <span class="spark" aria-hidden="true">✦ NUEVO</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="titulo">
+      <h1 id="titulo">
+        <span class="blk w st" style="--i:1">¡Tengo algo</span>
+        <span class="blk st" style="--i:2">para vos!</span>
+      </h1>
+      <p class="sub st" style="--i:3">Una sorpresa de bienvenida te espera<small>Aplican términos y condiciones</small></p>
+
+      <div class="stage">
+        <div class="halo" aria-hidden="true"></div>
+        <div class="px" id="px">
+          <div class="enter"><div class="float">
+            <img class="keyla" src="assets/keyla.webp" width="810" height="600" fetchpriority="high" alt="Keyla">
+          </div></div>
+        </div>
+      </div>
+
+      <a class="cta js-cta st" style="--i:4" id="cta-hero" data-pos="hero"
+         href="https://REEMPLAZAR.com/registro?utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=keyla_general">¡Quiero descubrirlo!</a>
+      <p class="micro st" style="--i:5">Registro en minutos · Aplican términos y condiciones</p>
+    </section>
+
+    <section class="benefits" aria-labelledby="ben">
+      <h2 id="ben">Todo en <span>un solo lugar</span></h2>
+      <div class="b">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
+        <p>Todo tu entretenimiento en un solo lugar</p>
+      </div>
+      <div class="b">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+        <p>Sorpresa de bienvenida para nuevos usuarios<small>Aplican términos y condiciones</small></p>
+      </div>
+      <div class="b">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+        <p>Disfrutá desde tu celular</p>
+      </div>
+    </section>
+
+    <section class="again" aria-label="Registro">
+      <div class="stage2">
+        <div class="halo" aria-hidden="true"></div>
+        <div class="float"><img class="keyla2" src="assets/keyla-2.webp" width="340" height="959" loading="lazy" decoding="async" alt="Keyla"></div>
+      </div>
+      <h2>¿Te sumás?</h2>
+      <p>Creá tu cuenta en minutos y descubrí tu sorpresa de bienvenida.</p>
+      <a class="cta js-cta" id="cta-final" data-pos="final"
+         href="https://REEMPLAZAR.com/registro?utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=keyla_general">¡Quiero descubrirlo!</a>
+      <p class="micro">Registro en minutos · Aplican términos y condiciones</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="age">
+      <span class="r18" aria-hidden="true">18+</span>
+      <p>Solo para mayores de 18 años<span>Jugá con responsabilidad</span></p>
+    </div>
+    <nav class="legal" aria-label="Información legal">
+      <a href="#REEMPLAZAR-terminos-bono">Términos</a><a href="#REEMPLAZAR-juego-responsable">Juego responsable</a><a href="#REEMPLAZAR-privacidad">Privacidad</a>
+    </nav>
+  </footer>
+</div>
+
+<div class="sticky" id="sticky" aria-hidden="true">
+  <a class="cta js-cta" data-pos="sticky" tabindex="-1"
+     href="https://REEMPLAZAR.com/registro?utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=keyla_general">¡Quiero descubrirlo!</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  // ===== Configuración (reemplazar) =====
+  // Si cambiás CTA_URL, cambiá también los href de los 3 botones en el HTML (funcionan sin JS).
+  var CTA_URL = "https://REEMPLAZAR.com/registro?utm_source=meta&utm_medium=paid&utm_campaign=keyla_general";
+  var PIXEL_ID = "REEMPLAZAR";
+  // ======================================
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Meta Pixel: solo se carga con un ID real.
+  var pixelOn = /^\d{6,}$/.test(PIXEL_ID);
+  if (pixelOn) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+    fbq("init", PIXEL_ID);
+    fbq("track", "PageView");
+  }
+
+  // Enlace de destino: conserva utm_* y fbclid de la URL actual.
+  var href = CTA_URL;
+  try {
+    var dest = new URL(CTA_URL), cur = new URLSearchParams(location.search);
+    cur.forEach(function(v, k){ if (/^utm_/i.test(k) || k === "fbclid") dest.searchParams.set(k, v); });
+    href = dest.toString();
+  } catch (e) {}
+
+  var ctas = document.querySelectorAll(".js-cta");
+  Array.prototype.forEach.call(ctas, function(a){
+    a.href = href;
+    a.addEventListener("click", function(ev){
+      if (!pixelOn || !window.fbq || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button === 1) return;
+      ev.preventDefault();
+      fbq("track", "Lead", { content_name: "keyla_general", cta_position: a.getAttribute("data-pos") });
+      var go = function(){ location.href = href; };
+      setTimeout(go, 300);
+    });
+  });
+
+  // CTA sticky: aparece cuando el CTA del hero sale de pantalla.
+  var sticky = document.getElementById("sticky"), stickyLink = sticky.querySelector("a");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      var show = !entries[entries.length - 1].isIntersecting;
+      sticky.classList.toggle("on", show);
+      sticky.setAttribute("aria-hidden", show ? "false" : "true");
+      stickyLink.tabIndex = show ? 0 : -1;
+    });
+    io.observe(document.getElementById("cta-hero"));
+  }
+
+  // Fondo opcional: si existe assets/bg.webp se usa; si no, queda el fondo CSS.
+  var loadBg = function(){ var im = new Image(); im.onload = function(){ document.documentElement.classList.add("has-bg"); }; im.src = "assets/bg.webp"; };
+  if ("requestIdleCallback" in window) requestIdleCallback(loadBg, { timeout: 3000 }); else setTimeout(loadBg, 1500);
+
+  if (reduce) return;
+
+  // Parallax leve: inclinación del dispositivo si está disponible sin pedir permiso; si no, scroll.
+  var px = document.getElementById("px"), tilt = false, raf = 0;
+  function setPx(x, y){ px.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)"; }
+  if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== "function") {
+    window.addEventListener("deviceorientation", function(e){
+      if (e.gamma == null) return;
+      tilt = true;
+      var x = Math.max(-1, Math.min(1, e.gamma / 30)) * 8;
+      var y = Math.max(-1, Math.min(1, (e.beta - 45) / 30)) * 6;
+      setPx(x, y);
+    }, { passive: true });
+  }
+  window.addEventListener("scroll", function(){
+    if (tilt || raf) return;
+    raf = requestAnimationFrame(function(){ raf = 0; setPx(0, Math.min(window.scrollY, 600) * -0.08); });
+  }, { passive: true });
+
+  // Partículas doradas (máx. 30) en canvas.
+  var cv = document.getElementById("fx"), ctx = cv.getContext("2d");
+  if (!ctx) return;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, P = [], N = 30, run = true;
+  function size(){ W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function mk(y){ return { x: Math.random() * W, y: y == null ? Math.random() * H : y, r: .6 + Math.random() * 1.8, v: .15 + Math.random() * .45, d: (Math.random() - .5) * .25, t: Math.random() * 6.28 }; }
+  size(); for (var i = 0; i < N; i++) P.push(mk());
+  window.addEventListener("resize", size);
+  document.addEventListener("visibilitychange", function(){ run = !document.hidden; if (run) requestAnimationFrame(draw); });
+  function draw(){
+    if (!run) return;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < P.length; i++) {
+      var p = P[i];
+      p.y -= p.v; p.x += p.d; p.t += .03;
+      if (p.y < -10) { P[i] = mk(H + 10); continue; }
+      var a = .35 + .35 * Math.sin(p.t);
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283);
+      ctx.fillStyle = "rgba(245,197,66," + a.toFixed(2) + ")";
+      ctx.shadowColor = "rgba(245,197,66,.8)"; ctx.shadowBlur = 6;
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
