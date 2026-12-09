@@ -184,7 +184,7 @@ footer{margin-top:32px;padding:24px 0 28px;border-top:1px solid var(--line);text
       </div>
 
       <a class="cta js-cta st" style="--i:4" id="cta-hero" data-pos="hero"
-         href="https://REEMPLAZAR.com/registro?utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=keyla_general">¡Quiero descubrirlo!</a>
+         href="https://track.azarlatino.com/processing/click?btag=25833_35765">¡Quiero descubrirlo!</a>
       <p class="micro st" style="--i:5">Registro en minutos · Aplican términos y condiciones</p>
     </section>
 
@@ -212,7 +212,7 @@ footer{margin-top:32px;padding:24px 0 28px;border-top:1px solid var(--line);text
       <h2>¿Te sumás?</h2>
       <p>Creá tu cuenta en minutos y descubrí tu sorpresa de bienvenida.</p>
       <a class="cta js-cta" id="cta-final" data-pos="final"
-         href="https://REEMPLAZAR.com/registro?utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=keyla_general">¡Quiero descubrirlo!</a>
+         href="https://track.azarlatino.com/processing/click?btag=25833_35765">¡Quiero descubrirlo!</a>
       <p class="micro">Registro en minutos · Aplican términos y condiciones</p>
     </section>
   </main>
@@ -230,7 +230,7 @@ footer{margin-top:32px;padding:24px 0 28px;border-top:1px solid var(--line);text
 
 <div class="sticky" id="sticky" aria-hidden="true">
   <a class="cta js-cta" data-pos="sticky" tabindex="-1"
-     href="https://REEMPLAZAR.com/registro?utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=keyla_general">¡Quiero descubrirlo!</a>
+     href="https://track.azarlatino.com/processing/click?btag=25833_35765">¡Quiero descubrirlo!</a>
 </div>
 
 <script>
@@ -238,7 +238,7 @@ footer{margin-top:32px;padding:24px 0 28px;border-top:1px solid var(--line);text
   "use strict";
   // ===== Configuración (reemplazar) =====
   // Si cambiás CTA_URL, cambiá también los href de los 3 botones en el HTML (funcionan sin JS).
-  var CTA_URL = "https://REEMPLAZAR.com/registro?utm_source=meta&utm_medium=paid&utm_campaign=keyla_general";
+  var CTA_URL = "https://track.azarlatino.com/processing/click?btag=25833_35765";
   var PIXEL_ID = "REEMPLAZAR";
   // ======================================
 
@@ -252,13 +252,8 @@ footer{margin-top:32px;padding:24px 0 28px;border-top:1px solid var(--line);text
     fbq("track", "PageView");
   }
 
-  // Enlace de destino: conserva utm_* y fbclid de la URL actual.
+  // Enlace de destino: link de tracking exacto, sin parámetros agregados.
   var href = CTA_URL;
-  try {
-    var dest = new URL(CTA_URL), cur = new URLSearchParams(location.search);
-    cur.forEach(function(v, k){ if (/^utm_/i.test(k) || k === "fbclid") dest.searchParams.set(k, v); });
-    href = dest.toString();
-  } catch (e) {}
 
   var ctas = document.querySelectorAll(".js-cta");
   Array.prototype.forEach.call(ctas, function(a){

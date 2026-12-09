@@ -9,7 +9,7 @@ Página puente one-page (mobile-first) para la campaña de Meta Ads con Keyla. U
 - `assets/bg.webp` (opcional): si existe se usa como fondo; si no, queda el fondo hecho con CSS.
 
 ## Pendientes antes de publicar
-- `CTA_URL` en el script **y** el `href` de los 3 botones (funcionan sin JS).
+- ~~`CTA_URL`~~ listo: los 3 botones llevan a `https://track.azarlatino.com/processing/click?btag=25833_35765` (si cambia, actualizar `CTA_URL` en el script **y** el `href` de los 3 botones).
 - `PIXEL_ID` en el script (el Pixel solo se carga con un ID numérico real).
 - Enlaces legales del footer (`#REEMPLAZAR-...`).
 - `og:image` con la URL completa de la imagen.
